@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Adult Dating Verification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #000; font-family: -apple-system, system-ui, sans-serif; overflow: hidden; }
+        .bg-overlay { position: fixed; inset: 0; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop'); background-size: cover; background-position: center; z-index: -1; filter: blur(2px); transform: scale(1.1); }
+        .card { background: rgba(255,255,255,0.98); border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .step { display: none; } .step.active { display: block; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .btn-action { width: 100%; padding: 18px; border-radius: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; border: 2px solid transparent; }
+        .btn-yes { background: #ff2d55; color: #fff; box-shadow: 0 4px 15px rgba(255, 45, 85, 0.3); }
+        .btn-no { background: #f2f2f7; color: #8e8e93; }
+        .progress-bar { height: 4px; background: #e5e5ea; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #ff2d55; transition: 0.3s; width: 20%; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 text-center">
+    <div class="bg-overlay"></div>
+    <div class="max-w-sm w-full card p-8 relative">
+        <div class="progress-bar"><div id="pfill" class="progress-fill"></div></div>
+        
+        <!-- Step 1: Age Check -->
+        <div id="st1" class="step active">
+            <h1 class="text-2xl font-black mb-2 text-slate-900 leading-tight">PRIVATE ACCESS</h1>
+            <p class="text-slate-500 text-sm mb-8">This community contains adult content. You must be 18 or older to view local profiles.</p>
+            <div class="space-y-3">
+                <button onclick="nxt(2, 40)" class="btn-action btn-yes">I am 18+</button>
+                <button onclick="window.location.href='https://google.com'" class="btn-action btn-no">I am under 18</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Goal -->
+        <div id="st2" class="step">
+            <h2 class="text-xl font-bold mb-4 text-slate-900">What is your goal?</h2>
+            <div class="space-y-3">
+                <button onclick="nxt(3, 60)" class="btn-action btn-no text-slate-900 border-slate-200 hover:border-pink-500">Quick Meetup</button>
+                <button onclick="nxt(3, 60)" class="btn-action btn-no text-slate-900 border-slate-200 hover:border-pink-500">Sexting / Chat</button>
+                <button onclick="nxt(3, 60)" class="btn-action btn-no text-slate-900 border-slate-200 hover:border-pink-500">Long term</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Distance -->
+        <div id="st3" class="step">
+            <h2 class="text-xl font-bold mb-4 text-slate-900">Search Radius?</h2>
+            <div class="space-y-3">
+                <button onclick="nxt(4, 80)" class="btn-action btn-no text-slate-900 border-slate-200">Within 5 miles</button>
+                <button onclick="nxt(4, 80)" class="btn-action btn-no text-slate-900 border-slate-200">10-20 miles</button>
+                <button onclick="nxt(4, 80)" class="btn-action btn-no text-slate-900 border-slate-200">Anywhere</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Scanning -->
+        <div id="st4" class="step">
+            <div class="py-6">
+                <div class="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                <p class="font-bold text-slate-700">Matching with local girls...</p>
+                <p id="loc-status" class="text-[10px] text-slate-400 mt-2 uppercase">Checking IP Database</p>
+            </div>
+        </div>
+
+        <!-- Step 5: Final -->
+        <div id="st5" class="step">
+            <div class="mb-6">
+                <div class="inline-block px-3 py-1 bg-green-100 text-green-600 rounded-full text-[10px] font-black mb-4">MATCHES FOUND!</div>
+                <h2 class="text-2xl font-black text-slate-900 italic">SUCCESS!</h2>
+                <p class="text-slate-500 text-xs mt-2 uppercase tracking-widest">12 Active girls are online and ready to sext in your area.</p>
+            </div>
+            <button onclick="go()" class="btn-action btn-yes py-6 text-lg animate-bounce">Show Me Profiles</button>
+        </div>
+    </div>
+    <script>
+        const M = {"NL":["https://t.taffizerq.com/click?pid=9674&offer_id=3486&sub1=ttt"],"BE":["https://t.taffizerq.com/click?pid=9674&offer_id=3486&sub1=ttt"],"CZ":["https://t.taffizerq.com/click?pid=9674&offer_id=3480&sub1=aaa"]}; const G = ["https://t.taffizerq.com/sl?id=68a5bc2d520e584c49c3e1a3&pid=9674&sub1=ffggg","https://affizer.g2afse.com/sl?id=673e05e79ec786ee35734f69&pid=9674&sub1=ger"];
+        function nxt(s, p){
+            document.querySelectorAll('.step').forEach(e=>e.classList.remove('active'));
+            document.getElementById('st'+s).classList.add('active');
+            document.getElementById('pfill').style.width = p+'%';
+            if(s===4) {
+                setTimeout(()=>{ document.getElementById('loc-status').innerText='Verifying Location...'; }, 800);
+                setTimeout(()=>nxt(5, 100), 2200);
+            }
+        }
+        async function go(){
+            let c = "US";
+            try { const res = await fetch('https://ipapi.co/json/'); const data = await res.json(); c = data.country_code || "US"; } catch(e){}
+            const pool = (M[c] && M[c].length > 0) ? M[c] : G;
+            if(pool && pool.length > 0) window.location.href = pool[Math.floor(Math.random() * pool.length)];
+        }
+    </script>
+</body>
+</html>
